@@ -1,0 +1,74 @@
+Algorithme : Somme des éléments distincts (union exclusive)
+
+// Fonction pour vérifier si un élément existe dans un tableau
+Fonction existeDansTableau(element : Entier, tableau : Tableau, taille : Entier) : Booléen
+Variables
+    i : Entier
+    trouve : Booléen
+Début
+    trouve <- Faux
+    i <- 1
+    Tant que (i <= taille) ET (trouve = Faux) faire
+        Si tableau[i] = element alors
+            trouve <- Vrai
+        Sinon
+            i <- i + 1
+        FinSi
+    FinTantQue
+    Retourner trouve
+Fin
+
+// Fonction principale qui calcule la somme des éléments distincts
+// (éléments présents dans un seul des deux ensembles)
+Fonction calculerSommeDistincts(ensemble1 : Tableau, taille1 : Entier, ensemble2 : Tableau, taille2 : Entier) : Entier
+Variables
+    somme : Entier
+    i : Entier
+Début
+    somme <- 0
+    
+    // Parcourir l'ensemble 1 et ajouter les éléments qui ne sont pas dans l'ensemble 2
+    Pour i de 1 à taille1 faire
+        Si existeDansTableau(ensemble1[i], ensemble2, taille2) = Faux alors
+            somme <- somme + ensemble1[i]
+        FinSi
+    FinPour
+    
+    // Parcourir l'ensemble 2 et ajouter les éléments qui ne sont pas dans l'ensemble 1
+    Pour i de 1 à taille2 faire
+        Si existeDansTableau(ensemble2[i], ensemble1, taille1) = Faux alors
+            somme <- somme + ensemble2[i]
+        FinSi
+    FinPour
+    
+    Retourner somme
+Fin
+
+// Programme principal - Test avec l'exemple fourni
+Variables
+    ensemble1 : Tableau[1..4] de Entier
+    ensemble2 : Tableau[1..5] de Entier
+    resultat : Entier
+
+Début
+    // Initialisation des ensembles selon l'exemple
+    ensemble1[1] <- 3
+    ensemble1[2] <- 1
+    ensemble1[3] <- 7
+    ensemble1[4] <- 9
+    
+    ensemble2[1] <- 2
+    ensemble2[2] <- 4
+    ensemble2[3] <- 1
+    ensemble2[4] <- 9
+    ensemble2[5] <- 3
+    
+    // Calcul de la somme des éléments distincts
+    resultat <- calculerSommeDistincts(ensemble1, 4, ensemble2, 5)
+    
+    // Affichage du résultat
+    Écrire("Ensemble 1 : [3, 1, 7, 9]")
+    Écrire("Ensemble 2 : [2, 4, 1, 9, 3]")
+    Écrire("La somme des éléments distincts est : ", resultat)
+    Écrire("(Éléments distincts : 4, 7, 2)")
+Fin
